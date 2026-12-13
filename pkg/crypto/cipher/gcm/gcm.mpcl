@@ -207,22 +207,5 @@ func incr(counter [aes.BlockSize]byte) [aes.BlockSize]byte {
 }
 
 func multGF2Pow128(x, y uint128) uint128 {
-	var z uint128 = 0
-
-	r := uint128(0b11100001)
-
-	r <<= 120
-
-	for i := 127; i >= 0; i-- {
-		if (y>>i)&1 == 1 {
-			z ^= x
-		}
-		if x&1 == 0 {
-			x >>= 1
-		} else {
-			x >>= 1
-			x ^= r
-		}
-	}
-	return z
+	return native("ghash_mul.circ", x, y)
 }
