@@ -1,5 +1,5 @@
 //
-// Copyright (c) 2019-2025 Markku Rossi
+// Copyright (c) 2019-2026 Markku Rossi
 //
 // All rights reserved.
 //
@@ -127,7 +127,7 @@ func (c *Conn) NeedSpace(count int) error {
 	return nil
 }
 
-// Flush flushed any pending data in the connection.
+// Flush flushes any pending data in the connection.
 func (c *Conn) Flush() error {
 	if c.WritePos > 0 {
 		c.Stats.Sent.Add(uint64(c.WritePos))
@@ -326,17 +326,17 @@ func (c *Conn) ReceiveUint32() (int, error) {
 
 // ReceiveData receives binary data.
 func (c *Conn) ReceiveData() ([]byte, error) {
-	len, err := c.ReceiveUint32()
+	size, err := c.ReceiveUint32()
 	if err != nil {
 		return nil, err
 	}
-	result := make([]byte, len)
+	result := make([]byte, size)
 
 	var read int
 
-	for read < len {
+	for read < size {
 		if c.ReadStart >= c.ReadEnd {
-			need := len - read
+			need := size - read
 			if need > readBufSize {
 				need = readBufSize
 			}
@@ -344,7 +344,7 @@ func (c *Conn) ReceiveData() ([]byte, error) {
 				return nil, err
 			}
 		}
-		need := len - read
+		need := size - read
 		avail := c.ReadEnd - c.ReadStart
 
 		if avail > need {

@@ -84,8 +84,8 @@ type IKNPSender struct {
 	g0    [K]cipher.Stream
 }
 
-// NewIKNPSender creates a new sender. The d is an optional delta. If
-// unset, the function creates a random delta.
+// NewIKNPSender creates a new sender. The d argument is an optional
+// delta. If unset, the function creates a random delta.
 func NewIKNPSender(base OT, io IO, r io.Reader, d *Label) (*IKNPSender, error) {
 	var delta Label
 	var err error
@@ -439,7 +439,7 @@ func (r *IKNPReceiver) Receive(b []bool, result []Label, malicious bool) error {
 		}
 	}
 
-	// Randon choice vector.
+	// Random choice vector.
 	prgLabels(chiPrg, chi[:len(choiceVector)])
 	r0, r1 := vectorInnPrdtSumNoRed(chi[:len(choiceVector)], choiceVector)
 	t0.Xor(r0)

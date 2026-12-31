@@ -1,5 +1,5 @@
 //
-// Copyright (c) 2019-2025 Markku Rossi
+// Copyright (c) 2019-2026 Markku Rossi
 //
 // All rights reserved.
 //
@@ -388,7 +388,7 @@ func Sizes(inputs []interface{}) ([]int, error) {
 		case []byte:
 			size = len(v) * 8
 		default:
-			return nil, fmt.Errorf("unsupport input %v[%T]", v, v)
+			return nil, fmt.Errorf("unsupported input %v[%T]", v, v)
 		}
 		result = append(result, size)
 	}

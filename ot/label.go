@@ -1,7 +1,7 @@
 //
 // label.go
 //
-// Copyright (c) 2019-2024, 2026 Markku Rossi
+// Copyright (c) 2019-2026 Markku Rossi
 //
 // All rights reserved.
 //
@@ -30,14 +30,14 @@ type Label struct {
 	D1 uint64
 }
 
-// LabelData contains lable data as byte array.
+// LabelData contains label data as byte array.
 type LabelData [16]byte
 
 func (l Label) String() string {
 	return fmt.Sprintf("%016x%016x", l.D0, l.D1)
 }
 
-// Equal test if the labels are equal.
+// Equal tests if the labels are equal.
 func (l Label) Equal(o Label) bool {
 	return l.D0 == o.D0 && l.D1 == o.D1
 }

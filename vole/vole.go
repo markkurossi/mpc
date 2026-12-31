@@ -133,7 +133,7 @@ func NewReceiver(oti ot.OT, conn *p2p.Conn, r io.Reader) (*Receiver, error) {
 // Mul functionality: inputs = y[0..m-1]. Returns u[0..m-1] = r_i + x_i * y_i.
 func (e *Receiver) Mul(inputs []*big.Int, p *big.Int) ([]*big.Int, error) {
 	if e == nil {
-		return nil, errors.New("vole: nil Ext")
+		return nil, errors.New("vole: nil Receiver")
 	}
 	m := len(inputs)
 	if m == 0 {

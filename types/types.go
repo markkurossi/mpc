@@ -1,7 +1,7 @@
 //
 // types.go
 //
-// Copyright (c) 2020-2025 Markku Rossi
+// Copyright (c) 2020-2026 Markku Rossi
 //
 // All rights reserved.
 //
@@ -345,7 +345,7 @@ func (i *Info) Instantiate(o Info) bool {
 // type with given element sizes.
 func (i *Info) InstantiateWithSizes(sizes []int) error {
 	if len(sizes) == 0 {
-		return fmt.Errorf("not enought sizes for type %v", i)
+		return fmt.Errorf("not enough sizes for type %v", i)
 	}
 
 	switch i.Type {
@@ -360,7 +360,7 @@ func (i *Info) InstantiateWithSizes(sizes []int) error {
 		var structBits Size
 		for idx := range i.Struct {
 			if idx >= len(sizes) {
-				return fmt.Errorf("not enought sizes for type %v", i)
+				return fmt.Errorf("not enough sizes for type %v", i)
 			}
 			err := i.Struct[idx].Type.InstantiateWithSizes(sizes[idx:])
 			if err != nil {

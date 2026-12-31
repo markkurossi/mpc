@@ -1,5 +1,5 @@
 //
-// Copyright (c) 2019-2023 Markku Rossi
+// Copyright (c) 2019-2026 Markku Rossi
 //
 // All rights reserved.
 //
@@ -261,7 +261,7 @@ func parseString(r *bufio.Reader) (string, error) {
 	return string(buf), nil
 }
 
-// ParseBristol parses a Briston circuit file.
+// ParseBristol parses a Bristol circuit file.
 func ParseBristol(in io.Reader) (*Circuit, error) {
 	r := bufio.NewReader(in)
 
