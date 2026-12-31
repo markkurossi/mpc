@@ -43,3 +43,11 @@ This is for impact and usage monitoring purposes only.
 
 Enquiries about further applications and development opportunities are welcome. Please contact nigel.smart@kuleuven.be
 ```
+
+## VerifyHash AES-GCM GHASH Circuit
+
+The following circuit file is derived from [verifyhash/aes-gcm-ghash-gf2128-boolean-circuits](https://github.com/verifyhash/aes-gcm-ghash-gf2128-boolean-circuits) ([doi:10.5281/zenodo.25110182](https://doi.org/10.5281/zenodo.25110182)):
+
+ - [crypto/cipher/gcm/ghash_mul.circ](crypto/cipher/gcm/ghash_mul.circ)
+
+Licensed under the MIT License.
