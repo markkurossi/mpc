@@ -8,4 +8,4 @@ require (
 	github.com/markkurossi/text v0.0.0-20250315092940-9a5813bf8efa
 )
 
-require golang.org/x/text v0.32.0 // indirect
+require golang.org/x/text v0.39.0 // indirect
